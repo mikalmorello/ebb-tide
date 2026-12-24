@@ -1,6 +1,5 @@
-name: Deploy
+name: Deploy to GitHub Pages
 
-# ebbtide.app is served by Firebase Hosting, mikalmorello.github.io/ebb-tide/ by GitHub Pages
 on:
   push:
     branches: [master]
@@ -10,27 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  firebase:
-    if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: firebase
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EBB_TIDE_APP }}
-          projectId: ebb-tide-app
-          channelId: live
-
-  pages-build:
+  build:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -53,8 +32,8 @@ jobs:
         with:
           path: dist
 
-  pages-deploy:
-    needs: pages-build
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
