@@ -8,6 +8,11 @@ npm run dev
 npm test
 ```
 
+## Specs
+Behavior is described in `openspec/` ([OpenSpec](https://github.com/Fission-AI/OpenSpec), being trialled).
+`npm run spec -- list --specs` lists specs and `npm run spec -- validate --all --strict` checks them
+(needs Node 22.20 or newer).
+
 ## Deploying
 Pushing to `master` runs `.github/workflows/deploy.yml`, which publishes to GitHub Pages at
 https://mikalmorello.github.io/ebb-tide/.
@@ -63,7 +68,8 @@ Checked December 2026.
 | Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | The app, for the Karla font | [Free](https://developers.google.com/fonts/faq), no key or account. Google receives visitors' IP addresses. |
 | GitHub Pages | Hosting | [Free for public repos](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), soft limit 100 GB a month. |
 | GitHub Actions | Build and deploy | [Standard runners are free for public repos](https://docs.github.com/en/billing/concepts/product-billing/github-actions). |
-| npm registry | Build only | Public packages, no account. |
+| npm registry | Build and `npm run spec` | Public packages, no account. |
+| OpenSpec | Writing specs; not part of the app | [MIT licensed](https://github.com/Fission-AI/OpenSpec/blob/main/LICENSE), no account. Its telemetry and update check are turned off by `npm run spec`. |
 | Firebase Hosting | Serves the old `ebbtide.app` | **Unverified: plan unknown.** On Spark it [cannot bill](https://firebase.google.com/docs/hosting/usage-quotas-pricing) (the site is disabled past 10 GB a month); on Blaze it can. Check the plan in the Firebase console under Usage and billing. |
 | `ebbtide.app` domain | The address | **Yearly renewal fee.** Registrar, price and renewal date are unverified. |
 
