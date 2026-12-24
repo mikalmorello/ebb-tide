@@ -10,25 +10,49 @@ npm test
 
 ## Deploying
 Pushing to `master` runs `.github/workflows/deploy.yml`, which publishes to GitHub Pages at
-https://mikalmorello.github.io/ebb-tide/. Set up once: Settings → Pages → Source: **GitHub Actions**.
+https://mikalmorello.github.io/ebb-tide/.
 
 https://ebbtide.app is not updated by this. It is still served by Firebase Hosting (project `ebb-tide-app`)
 until its DNS is moved.
 
-## Moving ebbtide.app to GitHub Pages
-Afterwards https://mikalmorello.github.io/ebb-tide/ redirects to the domain.
+## Owner to-do
+All of this works in a browser, including on a phone.
 
-1. GitHub account Settings → Pages → verify `ebbtide.app` (adds a TXT record). This stops others claiming it.
-2. Repo Settings → Pages → Custom domain: `ebbtide.app`. No `CNAME` file is needed with an Actions deploy.
-3. Actions → Deploy to GitHub Pages → Run workflow. The build picks up the new base path (`/`) by itself.
-4. At the DNS provider, replace the Firebase records for `ebbtide.app`:
+### Go live on GitHub Pages
+1. [Repo Settings → Pages](https://github.com/mikalmorello/ebb-tide/settings/pages) → Source: **GitHub Actions**.
+   Leave Custom domain empty. Expect: the choice saves by itself.
+2. Merge: [open a pull request](https://github.com/mikalmorello/ebb-tide/compare/master...claude/revive-ebb-tide?expand=1)
+   → **Create pull request**. Wait for the **Build check** to turn green, then **Merge pull request**.
+3. Verify: in [Actions](https://github.com/mikalmorello/ebb-tide/actions), **Deploy to GitHub Pages** turns green.
+   Open https://mikalmorello.github.io/ebb-tide/, search "san francisco", pick a station and check that a tide
+   time shows. Reload that page; it should still load. If the deploy failed because step 1 was skipped,
+   do step 1, then **Re-run all jobs**.
+
+### Check costs
+4. [Firebase console](https://console.firebase.google.com/project/ebb-tide-app/usage) → Usage and billing:
+   note the plan. **Spark** cannot bill you. **Blaze** can; downgrading to Spark, or setting a budget alert,
+   limits that. Don't upgrade if asked.
+5. At your domain registrar, note the `ebbtide.app` renewal date and price, and whether auto-renew is on.
+
+### Optional: move ebbtide.app to GitHub Pages
+Until then `ebbtide.app` keeps showing the old, broken version. After the move,
+https://mikalmorello.github.io/ebb-tide/ redirects to the domain. `.app` domains only work over HTTPS, so
+expect the site to be unreachable between step 9 and the certificate being issued.
+
+6. [Account Settings → Pages](https://github.com/settings/pages) → **Add a domain** → `ebbtide.app`. Add the TXT
+   record it shows at your DNS provider, then **Verify**. This stops others claiming the domain.
+7. Repo Settings → Pages → Custom domain: `ebbtide.app` → **Save**. No `CNAME` file is needed. A DNS warning
+   is expected until step 9.
+8. Actions → **Deploy to GitHub Pages** → **Run workflow** on `master`. The build picks up the new base path.
+9. At your DNS provider, write down the current records for `ebbtide.app` (to go back, restore them), then
+   replace the `A`/`AAAA` records with:
    - `A`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `AAAA` (optional): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
    - `www` (optional) `CNAME`: `mikalmorello.github.io`
-5. Repo Settings → Pages → **Enforce HTTPS** once the certificate is issued.
-
-`.app` domains only work over HTTPS, so expect the site to be unreachable between the DNS change and the
-certificate being issued. To go back, restore the old DNS records (note them first).
+10. Repo Settings → Pages: once the DNS check passes, tick **Enforce HTTPS** (it can take a while to become
+    available).
+11. Verify: https://ebbtide.app loads with a padlock and shows tide times, and
+    https://mikalmorello.github.io/ebb-tide/ redirects to it.
 
 ## External services
 Checked December 2026.
