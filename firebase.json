@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": ["404.html", ".nojekyll"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  }
+}
