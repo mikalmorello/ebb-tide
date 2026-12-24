@@ -20,14 +20,19 @@ https://mikalmorello.github.io/ebb-tide/.
 https://ebbtide.app is not updated by this. It is still served by Firebase Hosting (project `ebb-tide-app`)
 until its DNS is moved.
 
+## Going back
+The branch `pre-ai` holds `master` as it was before this revival. To go back, ask for `master` to be restored
+from it, and leave `pre-ai` itself untouched. That restores the code only: the old app has no deploy workflow,
+so GitHub Pages keeps the last published build until you choose **Unpublish site** in repo Settings → Pages.
+
 ## Owner to-do
 All of this works in a browser, including on a phone.
 
 ### Go live on GitHub Pages
 1. [Repo Settings → Pages](https://github.com/mikalmorello/ebb-tide/settings/pages) → Source: **GitHub Actions**.
    Leave Custom domain empty. Expect: the choice saves by itself.
-2. Merge: [open a pull request](https://github.com/mikalmorello/ebb-tide/compare/master...claude/revive-ebb-tide?expand=1)
-   → **Create pull request**. Wait for the **Build check** to turn green, then **Merge pull request**.
+2. Give your OK to merge `claude/revive-ebb-tide` into `master` (tell Claude; no pull request to review).
+   The merge starts the deploy, which runs the tests and build first.
 3. Verify: in [Actions](https://github.com/mikalmorello/ebb-tide/actions), **Deploy to GitHub Pages** turns green.
    Open https://mikalmorello.github.io/ebb-tide/, search "san francisco", pick a station and check that a tide
    time shows. Reload that page; it should still load. If the deploy failed because step 1 was skipped,
