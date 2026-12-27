@@ -13,6 +13,13 @@ Routing, direct links and deployment of the static site.
 - **WHEN** a visitor reloads a station page under the site's base address
 - **THEN** the same station is shown
 
+### Requirement: Way back to search
+The logo and search icon at the top of a station page SHALL lead to the home page.
+
+#### Scenario: Another station
+- **WHEN** a visitor selects the search icon on a station page
+- **THEN** the home page opens, where another station can be searched
+
 ### Requirement: Movable base address
 The site SHALL take its base address from a single build setting.
 

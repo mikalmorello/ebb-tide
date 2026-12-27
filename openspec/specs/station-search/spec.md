@@ -28,6 +28,10 @@ Submitting the search SHALL open the picked station, or else the one whose label
 - **WHEN** a visitor submits input that does not identify one station
 - **THEN** the message "Pick a station from the list" is shown
 
+#### Scenario: No match
+- **WHEN** a visitor submits input that matches no station
+- **THEN** the message "No stations match that search" is shown
+
 ### Requirement: Sample stations
 When the station list cannot be loaded, the home page SHALL offer a few sample stations and say that they are sample data.
 
