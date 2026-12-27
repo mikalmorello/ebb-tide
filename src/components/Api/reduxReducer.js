@@ -2,37 +2,24 @@
 
 // Initial State
 const initialState = {
-  isLoading: true
+  isLoading: true,
+  events: [],
+  stationName: '',
+  now: Date.now()
 }
 
 // Reducer
 export default (prevState = initialState, { type, payload }) => {
-  let { 
-    isLoading 
-  } = prevState;
   switch (type) {
-    case "setTideData":
-      return { ...prevState, tideData: payload }
-    case "setStartDate":
-      return { ...prevState, startDate: payload }
-    case "setEndDate":
-      return { ...prevState, endDate: payload }
-    case "setNextTide":
-      return { ...prevState, nextTide: payload }
-    case "setPreviousTide":
-      return { ...prevState, previousTide: payload }
-    case "setStationData":
-      return { ...prevState, stationData: payload }
-    case "setStationName":
-      return { ...prevState, stationName: payload }
-    case "setTideDirection":
-      return { ...prevState, tideDirection: payload }
-    case "setCurrentTime":
-      return { ...prevState, currentTime: payload }
-    case "setIsLoading":
-      return { ...prevState, isLoading: payload }
+    case "loading":
+      return { ...prevState, isLoading: true, events: [], stationName: '' }
+    case "loaded":
+      return { ...prevState, ...payload, isLoading: false }
+    case "failed":
+      return { ...prevState, isLoading: false }
+    case "setNow":
+      return { ...prevState, now: payload }
     default:
-      return { ...prevState }
+      return prevState
   }
 }
-

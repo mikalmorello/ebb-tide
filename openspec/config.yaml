@@ -1,0 +1,8 @@
+schema: spec-driven
+
+context: |
+  Ebb Tide: a small static app showing the next high or low tide for a NOAA station.
+  React, Redux, Vite, Sass. No backend, accounts or analytics.
+  Deploys to GitHub Pages; the base path comes from BASE_PATH, never hard-coded.
+  Only free services with no key, account or card. Anything that could cost money
+  needs the owner's approval first.

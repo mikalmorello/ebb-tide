@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import App from "./components/App/index.js";  
-import * as serviceWorker from './serviceWorker';
+import App from "./components/App";  
 import { createStore } from "redux";
 import { Provider } from "react-redux";
 import rootReducer from "./rootReducer";
@@ -17,4 +16,3 @@ ReactDOM.render(
   </Provider>, 
 document.getElementById('app'));
 
-serviceWorker.unregister();

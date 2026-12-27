@@ -2,22 +2,24 @@
 
 // Initial State
 const initialState = {
-  error: false,
+  stationInput: '',
+  selectedId: null,
+  stations: null,
+  error: ''
 }
 
 // Reducer
 export default (prevState = initialState, { type, payload }) => {
-	let { 
-    error
-  } = prevState;
   switch (type) {
-    case "setHomeStation":
-      return { ...prevState, station: payload }
+    case "setStations":
+      return { ...prevState, stations: payload }
     case "setStationInput":
-      return { ...prevState, stationInput: payload }
-    case "errorCheck":
+      return { ...prevState, stationInput: payload, selectedId: null, error: '' }
+    case "selectStation":
+      return { ...prevState, stationInput: payload.label, selectedId: payload.id, error: '' }
+    case "setError":
       return { ...prevState, error: payload }
     default:
-      return { ...prevState }
+      return prevState
   }
 }

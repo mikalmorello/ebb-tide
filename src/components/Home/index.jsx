@@ -5,66 +5,43 @@ import EbbtideWordmark from '../../svg/EbbtideWordmark';
 import EbbtideLogo from '../../svg/EbbtideLogo';
 import SearchIcon from '../../svg/SearchIcon';
 import StationApi from '../StationApi';
+import { searchStations, stationLabel } from '../../lib/search';
 import "./homepage.scss";
 import "./waves.scss";
 import "./form.scss";
 
 
-// Station Match
-function stationMatch(formInput, stationList, props, dispatchRedux){
-	console.log('station match running');
-	// If form input exists, convert it to lowercase
-	if(formInput){
-		formInput = formInput.toLowerCase();
-	}
-	// Loopm through stations to see if it matches the input name
-	stationList.stations.map((station, index) => {
-		if((formInput === (station.name).toLowerCase()) || (formInput === station.id)) {
-			props.history.push(`/tide/${station.id}`);
-		} else {
-			dispatchRedux({ type: "errorCheck", payload: true });
-		}
-		return;
-	});
-}
-
-function errorMessage(errors){
-	console.log('error function is running ' + errors);
-	if(errors){
-		return(
-			<div className="station-form__error">error</div>
-		)
-	}
-}
-
 // HOME
 function Home(props){
-	
+
   // Redux function
   const dispatchRedux = useDispatch();
-  
+
   // Redux State
   const stationInput = useSelector(appState => appState.home.stationInput),
-				stationData = useSelector(appState => appState.station.stationData),
-				error = useSelector(appState => appState.home.error);
+        selectedId = useSelector(appState => appState.home.selectedId),
+        stations = useSelector(appState => appState.home.stations),
+        error = useSelector(appState => appState.home.error);
 
   // Handle Form Change
   const handleChange = e => {
-    let newTypedStation = e.target.value;
-		if(newTypedStation) {
-			newTypedStation = newTypedStation.toLowerCase();
-		}
-    dispatchRedux({ type: "setStationInput", payload: newTypedStation });
+    dispatchRedux({ type: "setStationInput", payload: e.target.value.toLowerCase() });
   };
 
-  // Handle Form Submit
-  const handleSubmit = async e => {
-		e.preventDefault();
-		dispatchRedux({ type: "errorCheck", payload: false });
-    dispatchRedux({ type: "setHomeStation", payload: stationInput });
-    stationMatch(stationInput, stationData, props, dispatchRedux);
+  // Handle Form Submit: the picked station, an exact name or id, or the only match
+  const handleSubmit = e => {
+    e.preventDefault();
+    if (!stations) return;
+    const matches = searchStations(stationInput, stations, Infinity);
+    const exact = matches.find(station => stationLabel(station).toLowerCase() === stationInput.trim());
+    const id = selectedId || (exact && exact.id) || (matches.length === 1 && matches[0].id);
+    if (id) {
+      props.history.push(`/tide/${id}`);
+    } else {
+      dispatchRedux({ type: "setError", payload: "Pick a station from the list" });
+    }
   };
-	
+
 	// Homepage View
   return (
     <div className="homepage">
@@ -90,7 +67,7 @@ function Home(props){
               >
                 <SearchIcon />
               </button>
-							{errorMessage(error)}
+							{error && <div className="station-form__error">{error}</div>}
     					<StationApi />
             </div>
           </form>

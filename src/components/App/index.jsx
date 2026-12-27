@@ -10,9 +10,9 @@ function App() {
 	
 	// App View
   return(
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <Route exact path="/" component={Home} />
-      <Route exact path="/tide" component={Tide} />
+      <Route exact path="/tide" render={() => <Redirect to="/" />} />
       <Route exact path="/tide/:slug" component={Tide} />
     </Router>
   )
