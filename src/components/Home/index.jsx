@@ -43,7 +43,7 @@ function Home(){
     if (id) {
       navigate(`/tide/${id}`);
     } else {
-      dispatchRedux({ type: "setError", payload: "Pick a station from the list" });
+      dispatchRedux({ type: "setError", payload: matches.length || !stationInput.trim() ? "Pick a station from the list" : "No stations match that search" });
     }
   };
 
