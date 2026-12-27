@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import Footer from "../Footer";
 import { useSelector, useDispatch } from "react-redux";
 import EbbtideWordmark from '../../svg/EbbtideWordmark';
@@ -13,7 +14,9 @@ import "./form.scss";
 
 
 // HOME
-function Home(props){
+function Home(){
+
+  const navigate = useNavigate();
 
   // Redux function
   const dispatchRedux = useDispatch();
@@ -38,7 +41,7 @@ function Home(props){
     const exact = matches.find(station => stationLabel(station).toLowerCase() === stationInput.trim());
     const id = selectedId || (exact && exact.id) || (matches.length === 1 && matches[0].id);
     if (id) {
-      props.history.push(`/tide/${id}`);
+      navigate(`/tide/${id}`);
     } else {
       dispatchRedux({ type: "setError", payload: "Pick a station from the list" });
     }

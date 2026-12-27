@@ -1,4 +1,5 @@
 import React from "react";
+import { useParams } from "react-router-dom";
 import Api from "../Api";
 import Header from "../Header";
 import Current from "../Current";
@@ -7,14 +8,16 @@ import './tide.scss';
 
 
 // TIDE
-function Tide({ match }) {
+function Tide() {
+
+  const { slug } = useParams();
 
   // Tide View
   return (
     <div className="tide">
       <Header />
       <main className="main">
-        <Api stationId={match.params.slug} />
+        <Api stationId={slug} />
         <Current />
         <Wave />
       </main>

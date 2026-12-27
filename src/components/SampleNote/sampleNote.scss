@@ -15,4 +15,5 @@
   position: relative;
   text-align: center;
   text-transform: none;
+  z-index: 10; // Above the waves, below the station list
 }
