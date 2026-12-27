@@ -5,6 +5,7 @@ const initialState = {
   stationInput: '',
   selectedId: null,
   stations: null,
+  isSample: false,
   error: ''
 }
 
@@ -13,6 +14,8 @@ export default (prevState = initialState, { type, payload }) => {
   switch (type) {
     case "setStations":
       return { ...prevState, stations: payload }
+    case "setSampleStations":
+      return { ...prevState, stations: payload, isSample: true }
     case "setStationInput":
       return { ...prevState, stationInput: payload, selectedId: null, error: '' }
     case "selectStation":

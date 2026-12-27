@@ -2,9 +2,16 @@
 const API = 'https://api.tidesandcurrents.noaa.gov';
 const DAY = 86400000;
 const HOUR = 3600000;
+const TIMEOUT = 15000;
+
+// NOAA did not answer, as opposed to answering that it has no such data
+export class Unreachable extends Error {}
 
 async function getJson(url) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) }).catch((error) => {
+    throw new Unreachable(error.message);
+  });
+  if (response.status >= 500) throw new Unreachable(`NOAA is down (${response.status})`);
   const json = await response.json().catch(() => ({}));
   if (!response.ok || json.error) {
     throw new Error(json.error ? json.error.message.trim() : `NOAA request failed (${response.status})`);
@@ -23,8 +30,17 @@ export async function fetchStations() {
 }
 
 export async function fetchStation(id) {
-  const json = await getJson(`${API}/mdapi/prod/webapi/stations/${encodeURIComponent(id)}.json`);
-  return json.stations[0];
+  try {
+    const json = await getJson(`${API}/mdapi/prod/webapi/stations/${encodeURIComponent(id)}.json`);
+    return json.stations[0];
+  } catch (error) {
+    // Browsers can't read NOAA's "no such station" reply, so check whether NOAA answers at all
+    if (error instanceof Unreachable) {
+      const stations = await fetchStations();
+      if (!stations.some((station) => station.id === id)) throw new Error(`No station ${id}`);
+    }
+    throw error;
+  }
 }
 
 // Pair each GMT prediction with the same one in station time

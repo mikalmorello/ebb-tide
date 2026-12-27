@@ -1,0 +1,18 @@
+/* Sample Note Module */
+
+// Imports
+@import "../../styles/_colors.scss";
+
+// Sample Note
+.sample-note {
+  background: $sand;
+  border-radius: .25rem;
+  color: $black;
+  font-size: .875rem;
+  margin: 1rem auto;
+  max-width: 24rem;
+  padding: .5rem .75rem;
+  position: relative;
+  text-align: center;
+  text-transform: none;
+}

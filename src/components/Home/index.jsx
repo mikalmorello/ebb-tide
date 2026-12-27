@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import EbbtideWordmark from '../../svg/EbbtideWordmark';
 import EbbtideLogo from '../../svg/EbbtideLogo';
 import SearchIcon from '../../svg/SearchIcon';
+import SampleNote from '../SampleNote';
 import StationApi from '../StationApi';
 import { searchStations, stationLabel } from '../../lib/search';
 import "./homepage.scss";
@@ -21,6 +22,7 @@ function Home(props){
   const stationInput = useSelector(appState => appState.home.stationInput),
         selectedId = useSelector(appState => appState.home.selectedId),
         stations = useSelector(appState => appState.home.stations),
+        isSample = useSelector(appState => appState.home.isSample),
         error = useSelector(appState => appState.home.error);
 
   // Handle Form Change
@@ -71,6 +73,7 @@ function Home(props){
     					<StationApi />
             </div>
           </form>
+          {isSample && <SampleNote text={`Try ${stations.map(station => station.name).join(', ')}.`} />}
           <div className="waves"></div>
           <div className="waves"></div>
           <div className="waves"></div>

@@ -1,6 +1,8 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-import { fetchStation, fetchTides } from "../../lib/noaa";
+import { fetchStation, fetchTides, Unreachable } from "../../lib/noaa";
+import { sampleStations, sampleTides } from "../../lib/sample";
+import { stationLabel } from "../../lib/search";
 
 
 // API CALLS
@@ -28,11 +30,16 @@ function Api({ stationId }) {
       try {
         const station = await fetchStation(stationId);
         const events = await fetchTides(station);
-        const stationName = station.state ? `${station.name}, ${station.state}` : station.name;
-        if (!cancelled) dispatch({ type: "loaded", payload: { events, stationName } });
+        if (!cancelled) dispatch({ type: "loaded", payload: { events, stationName: stationLabel(station) } });
       } catch (error) {
         console.error(error);
-        if (!cancelled) dispatch({ type: "failed" });
+        if (cancelled) return;
+        if (!(error instanceof Unreachable)) {
+          dispatch({ type: "failed" });
+          return;
+        }
+        const station = sampleStations.find(({ id }) => id === stationId) || { name: "Sample station" };
+        dispatch({ type: "loaded", payload: { events: sampleTides(station.zone), stationName: stationLabel(station), isSample: true } });
       }
     })();
     return () => { cancelled = true; };

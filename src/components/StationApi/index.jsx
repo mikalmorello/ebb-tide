@@ -2,6 +2,7 @@ import React from "react";
 import StationList from '../StationList';
 import { useSelector, useDispatch } from "react-redux";
 import { fetchStations } from "../../lib/noaa";
+import { sampleStations } from "../../lib/sample";
 import { searchStations } from "../../lib/search";
 
 
@@ -23,7 +24,7 @@ function StationApi() {
         dispatch({ type: "setStations", payload: await fetchStations() });
       } catch (error) {
         console.error(error);
-        dispatch({ type: "setError", payload: "Could not load stations, please reload" });
+        dispatch({ type: "setSampleStations", payload: sampleStations });
       }
     })();
   }, [stations, dispatch]);
