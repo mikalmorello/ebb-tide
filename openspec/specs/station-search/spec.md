@@ -28,9 +28,9 @@ Submitting the search SHALL open the picked station, or else the one whose label
 - **WHEN** a visitor submits input that does not identify one station
 - **THEN** the message "Pick a station from the list" is shown
 
-### Requirement: Station list failure
-The home page SHALL say when the station list cannot be loaded.
+### Requirement: Sample stations
+When the station list cannot be loaded, the home page SHALL offer a few sample stations and say that they are sample data.
 
 #### Scenario: NOAA unavailable
 - **WHEN** the station list request fails
-- **THEN** the message "Could not load stations, please reload" is shown
+- **THEN** the sample stations can be searched, and a note names them

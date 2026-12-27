@@ -5,6 +5,7 @@ const initialState = {
   isLoading: true,
   events: [],
   stationName: '',
+  isSample: false,
   now: Date.now()
 }
 
@@ -12,7 +13,7 @@ const initialState = {
 export default (prevState = initialState, { type, payload }) => {
   switch (type) {
     case "loading":
-      return { ...prevState, isLoading: true, events: [], stationName: '' }
+      return { ...prevState, isLoading: true, events: [], stationName: '', isSample: false }
     case "loaded":
       return { ...prevState, ...payload, isLoading: false }
     case "failed":

@@ -3,6 +3,7 @@ import { useSelector} from "react-redux";
 import moment from "moment";
 import { tideState } from "../../lib/tides";
 import Loader from "../Loader";
+import SampleNote from "../SampleNote";
 import "./current.scss";
 
 
@@ -23,6 +24,7 @@ function Current(){
   const events = useSelector(appState => appState.api.events),
         now = useSelector(appState => appState.api.now),
         stationName = useSelector(appState => appState.api.stationName),
+        isSample = useSelector(appState => appState.api.isSample),
         isLoading = useSelector(appState => appState.api.isLoading);
 
   // Check if data is loading
@@ -59,6 +61,7 @@ function Current(){
         <div className="current__location">
           {stationName}
         </div>
+        {isSample && <SampleNote text="These are not real tide times." />}
       </div> 
     </section>
   )

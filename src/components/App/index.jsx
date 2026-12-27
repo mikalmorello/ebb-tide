@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Route, Redirect } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Home from "../Home";
 import Tide from "../Tide";
 import "./app.scss";
@@ -11,9 +11,11 @@ function App() {
 	// App View
   return(
     <Router basename={import.meta.env.BASE_URL}>
-      <Route exact path="/" component={Home} />
-      <Route exact path="/tide" render={() => <Redirect to="/" />} />
-      <Route exact path="/tide/:slug" component={Tide} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/tide" element={<Navigate to="/" replace />} />
+        <Route path="/tide/:slug" element={<Tide />} />
+      </Routes>
     </Router>
   )
 	

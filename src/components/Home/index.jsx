@@ -1,9 +1,11 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import Footer from "../Footer";
 import { useSelector, useDispatch } from "react-redux";
 import EbbtideWordmark from '../../svg/EbbtideWordmark';
 import EbbtideLogo from '../../svg/EbbtideLogo';
 import SearchIcon from '../../svg/SearchIcon';
+import SampleNote from '../SampleNote';
 import StationApi from '../StationApi';
 import { searchStations, stationLabel } from '../../lib/search';
 import "./homepage.scss";
@@ -12,7 +14,9 @@ import "./form.scss";
 
 
 // HOME
-function Home(props){
+function Home(){
+
+  const navigate = useNavigate();
 
   // Redux function
   const dispatchRedux = useDispatch();
@@ -21,6 +25,7 @@ function Home(props){
   const stationInput = useSelector(appState => appState.home.stationInput),
         selectedId = useSelector(appState => appState.home.selectedId),
         stations = useSelector(appState => appState.home.stations),
+        isSample = useSelector(appState => appState.home.isSample),
         error = useSelector(appState => appState.home.error);
 
   // Handle Form Change
@@ -36,7 +41,7 @@ function Home(props){
     const exact = matches.find(station => stationLabel(station).toLowerCase() === stationInput.trim());
     const id = selectedId || (exact && exact.id) || (matches.length === 1 && matches[0].id);
     if (id) {
-      props.history.push(`/tide/${id}`);
+      navigate(`/tide/${id}`);
     } else {
       dispatchRedux({ type: "setError", payload: "Pick a station from the list" });
     }
@@ -71,6 +76,7 @@ function Home(props){
     					<StationApi />
             </div>
           </form>
+          {isSample && <SampleNote text={`Try ${stations.map(station => station.name).join(', ')}.`} />}
           <div className="waves"></div>
           <div className="waves"></div>
           <div className="waves"></div>
