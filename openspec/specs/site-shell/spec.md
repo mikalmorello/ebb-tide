@@ -28,8 +28,15 @@ The site SHALL take its base address from a single build setting.
 - **THEN** pages and assets load without any code change
 
 ### Requirement: Automated build and deploy
-The site SHALL be tested and built on pull requests, and deployed to GitHub Pages on every push to `master`.
+The site SHALL be tested and built on pull requests, and deployed to GitHub Pages on every push to `main`.
 
-#### Scenario: Push to master
-- **WHEN** a commit reaches `master` and its tests and build pass
+#### Scenario: Push to main
+- **WHEN** a commit reaches `main` and its tests and build pass
 - **THEN** GitHub Pages serves the new build
+
+### Requirement: Custom domain
+The site SHALL be served over HTTPS at `ebbtide.app`.
+
+#### Scenario: Old address
+- **WHEN** a visitor opens `mikalmorello.github.io/ebb-tide/`
+- **THEN** they are redirected to `ebbtide.app`

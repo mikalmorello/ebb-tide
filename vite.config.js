@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { copyFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-// Where the site lives. "/" for ebbtide.app; the GitHub Pages build sets "/ebb-tide".
+// Where the site lives. "/" for ebbtide.app; GitHub Pages sets BASE_PATH when there is no custom domain.
 const base = `${(process.env.BASE_PATH ?? '').replace(/\/+$/, '')}/`
 
 function githubPagesFiles() {
