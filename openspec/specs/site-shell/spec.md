@@ -33,10 +33,3 @@ The site SHALL be tested and built on pull requests, and deployed to GitHub Page
 #### Scenario: Push to master
 - **WHEN** a commit reaches `master` and its tests and build pass
 - **THEN** GitHub Pages serves the new build
-
-### Requirement: Contact form
-The site SHALL have a Contact link that opens the shared form (`public/contact-form.js`, kept the same on every site). Messages go through Formspree, and the inbox address SHALL NOT be in the code.
-
-#### Scenario: Message not sent
-- **WHEN** Formspree cannot be reached or refuses the message
-- **THEN** the visitor is asked to try again, and what they wrote is kept
