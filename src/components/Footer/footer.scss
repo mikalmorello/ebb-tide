@@ -20,6 +20,19 @@
 		text-align: center;
 		text-transform: uppercase;
 	}
+	&_contact {
+		background: none;
+		border: 0;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		letter-spacing: inherit;
+		margin-top: .75rem;
+		padding: .5rem;
+		text-decoration: underline;
+		text-transform: inherit;
+		text-underline-offset: .25em;
+	}
 	&_content-middle {
 		font-size: 1.1rem;
 		font-weight: bold;
