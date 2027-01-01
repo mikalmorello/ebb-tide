@@ -1,3 +1,4 @@
+# The same in every project (standards repo, templates/workflows). Only the lines marked "This project" may differ.
 name: Deploy to GitHub Pages
 
 on:
@@ -8,9 +9,15 @@ on:
 permissions:
   contents: read
 
+# A deploy that has started finishes; the newest one waiting goes next.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    # Only main deploys, and free GitHub Pages needs a public repo.
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -24,7 +31,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm test
+      - run: npm test --if-present
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -38,8 +45,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    concurrency:
-      group: pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

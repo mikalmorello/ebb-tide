@@ -14,7 +14,7 @@ Behavior is described in `openspec/` ([OpenSpec](https://github.com/Fission-AI/O
 (needs Node 22.20 or newer).
 
 ## Deploying
-Pushing to `master` runs `.github/workflows/deploy.yml`, which publishes to GitHub Pages at
+Pushing to `main` runs `.github/workflows/deploy.yml`, which publishes to GitHub Pages at
 https://mikalmorello.github.io/ebb-tide/.
 
 https://ebbtide.app is not updated by this. It is still served by Firebase Hosting (project `ebb-tide-app`)
@@ -43,7 +43,7 @@ expect the site to be unreachable between step 6 and the certificate being issue
    record it shows at your DNS provider, then **Verify**. This stops others claiming the domain.
 4. Repo Settings → Pages → Custom domain: `ebbtide.app` → **Save**. No `CNAME` file is needed. A DNS warning
    is expected until step 6.
-5. Actions → **Deploy to GitHub Pages** → **Run workflow** on `master`. The build picks up the new base path.
+5. Actions → **Deploy to GitHub Pages** → **Run workflow** on `main`. The build picks up the new base path.
 6. At your DNS provider, write down the current records for `ebbtide.app` (to go back, restore them), then
    replace the `A`/`AAAA` records with:
    - `A`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
