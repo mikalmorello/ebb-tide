@@ -68,5 +68,5 @@ Checked December 2026.
 | Firebase Hosting | Serves the old `ebbtide.app` | **Unverified: plan unknown.** On Spark it [cannot bill](https://firebase.google.com/docs/hosting/usage-quotas-pricing) (the site is disabled past 10 GB a month); on Blaze it can. Check the plan in the Firebase console under Usage and billing. |
 | `ebbtide.app` domain | The address | **Yearly renewal fee.** Registrar, price and renewal date are unverified. |
 
-No analytics. The cdnjs weather icons and Roboto font the old version loaded were unused and are removed.
+Google Analytics (free) counts visits, from `public/analytics.js`. The cdnjs weather icons and Roboto font the old version loaded were unused and are removed.
 The app uses no Firebase SDK, database or storage.
