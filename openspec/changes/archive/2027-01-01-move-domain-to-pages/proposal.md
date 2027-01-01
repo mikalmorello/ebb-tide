@@ -5,7 +5,7 @@
 ## What Changes
 
 - `ebbtide.app` is served by GitHub Pages, and the github.io address redirects to it.
-- Owner-only settings and DNS work; no code changes expected. Optional, not yet approved.
+- Settings and DNS work only; no code changes. Approved by the owner on 31 December 2026 and done that evening.
 
 ## Capabilities
 
